@@ -1,0 +1,180 @@
+/* Palette */
+:root {
+  --pink: #f7c9cc;
+  --wine: #84223b;
+  --ink: #27060f;
+  --cream: #F9FFF1;
+  --green: #458352;
+
+  /* Put PP Editorial New files in site/fonts/ to switch this on (see @font-face below). */
+  --display: "PP Editorial New", "Playfair Display", Georgia, serif;
+  --script: "MonteCarlo", cursive;
+}
+
+/* PP Editorial New is a licensed font. Drop the files into /fonts and it is picked up
+   automatically; otherwise the browser falls back to Playfair Display. */
+@font-face {
+  font-family: "PP Editorial New";
+  src: local("PP Editorial New"), local("PPEditorialNew-Regular"),
+       url("../fonts/PPEditorialNew-Regular.woff2") format("woff2"),
+       url("../fonts/editorial-new-font-family/PPEditorialNew-Regular-BF644b214ff145f.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  background: var(--cream);
+  color: var(--wine);
+  font-family: var(--display);
+  min-height: 100vh;
+}
+button { font: inherit; color: inherit; }
+
+.view { width: 100%; padding: 20px 16px 48px; display: flex; flex-direction: column; align-items: center; }
+
+/* ---------- scaled building scene ---------- */
+.fit { width: 100%; display: flex; justify-content: center; }
+.fit-inner { position: relative; transform-origin: top left; }
+.scene { position: relative; width: 802px; }
+.scene img { display: block; max-width: none; }
+.abs { position: absolute; }
+
+.rooftop { left: 27px; width: 749px; height: 195px; }
+.rooftop img { position: absolute; left: -1.27%; top: 0; width: 102.4%; height: 100.77%; }
+.lobby { left: 0; width: 802px; height: 243.35px; }
+.lobby img { width: 100%; height: 100%; }
+.building {
+  background: var(--cream);
+  border: 3px solid var(--wine);
+  overflow: clip;
+}
+
+/* "to / from" tag */
+.tag {
+  position: absolute;
+  width: 554px; height: 172px;
+  border: 2px dashed var(--wine);
+  border-radius: 4px;
+  overflow: clip;
+  background: var(--cream);
+}
+.tag .heart { position: absolute; left: 24px; width: 26px; height: 29px; }
+.tag .heart.h1 { top: 32.9px; }
+.tag .heart.h2 { top: 102.6px; }
+.tag .lbl-to { position: absolute; left: 68px; top: 33px; width: 44.7px; height: 28.4px; }
+.tag .lbl-from { position: absolute; left: 55px; top: 89px; width: 111.8px; height: 56.2px; }
+.tag .t { position: absolute; font-size: 40px; line-height: normal; white-space: nowrap; color: var(--wine); }
+.tag .t.top { top: 23px; }
+.tag .t.bottom { top: 86px; }
+.tag .t.name { left: 196px; }
+
+/* windows */
+.win { position: absolute; padding: 0; border: 0; background: none; cursor: pointer; line-height: 0; transition: transform .2s ease, filter .2s ease, opacity .2s ease; }
+.win img { width: 100%; height: 100%; }
+.win.locked { opacity: .5; }
+.win.locked:hover { opacity: .75; }
+.win.today { opacity: 1; filter: drop-shadow(0 0 10px var(--pink)) drop-shadow(0 0 4px var(--green)); animation: pulse 2.2s ease-in-out infinite; }
+.win.today:hover { transform: scale(1.06); }
+.win:focus-visible { outline: 3px solid var(--green); outline-offset: 4px; border-radius: 8px; }
+@keyframes pulse { 50% { filter: drop-shadow(0 0 22px var(--pink)) drop-shadow(0 0 8px var(--green)); } }
+
+/* ---------- first interface ---------- */
+.field-select { position: absolute; left: 84px; width: 563px; height: 57px; }
+.field-select select {
+  appearance: none; -webkit-appearance: none;
+  width: 100%; height: 100%;
+  padding: 0 64px 0 22px;
+  border: 2px solid var(--wine); border-radius: 16px;
+  background: var(--cream); color: var(--wine);
+  font-family: var(--display); font-size: 28px;
+  cursor: pointer;
+}
+.field-select select:focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
+.field-select .chev { position: absolute; right: 16px; top: 4.5px; width: 48px; height: 48px; pointer-events: none; }
+.q { position: absolute; left: 84px; font-size: 40px; white-space: nowrap; }
+
+/* ---------- searchable combobox (timezone) ---------- */
+.field-select.combo { overflow: visible; }
+.combo-input {
+  appearance: none; -webkit-appearance: none;
+  width: 100%; height: 100%;
+  padding: 0 64px 0 22px;
+  border: 2px solid var(--wine); border-radius: 16px;
+  background: var(--cream); color: var(--wine);
+  font-family: var(--display); font-size: 28px;
+  cursor: text;
+}
+.combo-input:focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
+.tz-listbox {
+  /* opens upward: .building (the ancestor scene box) clips overflow, and there
+     isn't 320px of room below this field before the building's bottom edge */
+  position: absolute; left: 0; bottom: calc(100% + 6px); width: 100%;
+  max-height: 320px; overflow-y: auto; z-index: 30;
+  margin: 0; padding: 8px; list-style: none;
+  border: 2px solid var(--wine); border-radius: 16px;
+  background: var(--cream);
+  box-shadow: 0 -10px 24px rgba(39, 6, 15, .2);
+}
+.tz-listbox[hidden] { display: none; }
+.tz-option { padding: 10px 14px; border-radius: 10px; cursor: pointer; font-size: 22px; }
+.tz-option[hidden] { display: none; }
+.tz-option:hover, .tz-option.active { background: var(--pink); }
+.tz-empty { padding: 10px 14px; font-size: 20px; opacity: .6; }
+.tz-empty[hidden] { display: none; }
+.go {
+  position: absolute; left: 84px; top: 810px; width: 563px; height: 64px;
+  border: 2px solid var(--green); border-radius: 16px;
+  background: var(--green); color: var(--cream);
+  font-family: var(--display); font-size: 30px; cursor: pointer;
+  transition: background .2s, color .2s;
+}
+.go:hover { background: var(--cream); color: var(--green); }
+.go:disabled { opacity: .45; cursor: not-allowed; }
+
+/* ---------- calendar header / footer ---------- */
+.status { max-width: 640px; text-align: center; font-size: 22px; margin: 6px 0 0; }
+.link { background: none; border: 0; padding: 0; text-decoration: underline; cursor: pointer; font-size: 18px; margin-top: 18px; color: var(--wine); }
+
+/* ---------- letter ---------- */
+.letter-wrap { width: min(1064px, 100%); }
+.letter {
+  position: relative; width: 100%; aspect-ratio: 1064 / 712;
+  container-type: inline-size;
+  background: #c9a977 url("../assets/paper.png") center / cover;
+  border-radius: 6px; overflow: hidden;
+  box-shadow: 0 10px 30px rgba(39, 6, 15, .25);
+  color: var(--ink);
+}
+.letter .title {
+  position: absolute; left: 3.5%; right: 3.5%; top: 6%;
+  margin: 0; text-align: center; font-family: var(--script); font-weight: 400;
+  font-size: 8.46cqw; line-height: 1.12; text-wrap: balance;
+}
+.letter .title.long { font-size: 7cqw; }
+.letter.no-photo .title { top: 50%; transform: translateY(-50%); }
+.letter .photo {
+  position: absolute; object-fit: cover; border-radius: 8px;
+  box-shadow: 0 4px 14px rgba(39, 6, 15, .25);
+}
+.letter.landscape .photo { left: 21.8%; top: 34%; width: 56.5%; height: 47.5%; }
+.letter.portrait  .photo { left: 36.8%; top: 29%; width: 26.4%; height: 55%; }
+.letter.square    .photo { left: 31.2%; top: 30%; width: 37.2%; height: 55%; }
+.letter .caption {
+  position: absolute; left: 6%; right: 6%; bottom: 3.2%; margin: 0;
+  text-align: center; font-family: var(--display); font-size: 3.5cqw;
+}
+.letter-meta { text-align: center; margin: 14px 0 0; font-size: 22px; }
+
+/* ---------- error / blocked ---------- */
+.error { min-height: 100vh; background: var(--ink); color: var(--pink); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 24px; gap: 10px; }
+.error .code { font-size: clamp(80px, 22vw, 200px); line-height: 1; margin: 0; }
+.error p { margin: 0; font-size: clamp(20px, 4vw, 28px); max-width: 560px; }
+.error .link { color: var(--pink); font-size: 22px; margin-top: 18px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .win.today { animation: none; }
+  .win { transition: none; }
+}
